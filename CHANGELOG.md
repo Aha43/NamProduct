@@ -16,6 +16,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   lands). The "Tags & views" card and detail follow the app's rename to **Contexts**
   ("Contexts & views"). Closes #44.
 
+### Fixed
+
+- **Focus screenshot captured black.** The demo-banner hiding in `scripts/shots.mjs` anchored on
+  a sidebar link, so in the (now sidebar-less) immersive Focus view it hid the whole app. It now
+  climbs only through single-child wrappers and stops once the node has siblings; `focus.png`
+  recaptured. Closes #46.
+
 ### Added
 
 - **Hand-drawn highlights on detail screenshots.** `scripts/shots.mjs` can ring the element a
