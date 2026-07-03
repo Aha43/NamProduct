@@ -7,6 +7,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **Screenshots refreshed for the NamWeb 0.7 shell.** The app moved Capture / Next / Contexts /
+  Focus / Projects / Project explorer into a toolbar command bar and slimmed the sidebar down to
+  Inbox + standing views + Goals + Templates; all 14 shots in `public/shots/` were regenerated
+  (`npm run shots` — the capture script needed no changes, and every hand-drawn highlight still
+  lands). The "Tags & views" card and detail follow the app's rename to **Contexts**
+  ("Contexts & views"). Closes #44.
+
 ### Added
 
 - **Hand-drawn highlights on detail screenshots.** `scripts/shots.mjs` can ring the element a
