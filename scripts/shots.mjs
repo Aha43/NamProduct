@@ -21,7 +21,9 @@ function hideDemoBanner() {
   );
   if (!banner) return;
   let node = banner;
-  while (node.parentElement && node.parentElement.tagName !== 'BODY' && !node.parentElement.querySelector('a[href="/inbox"]')) {
+  // Climb only through single-child wrappers; stop as soon as the node has siblings (the app
+  // shell is one of them). Anchoring on a sidebar link breaks in views without a sidebar (Focus).
+  while (node.parentElement && node.parentElement.tagName !== 'BODY' && node.parentElement.children.length === 1) {
     node = node.parentElement;
   }
   node.style.display = 'none';
