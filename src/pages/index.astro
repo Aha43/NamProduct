@@ -97,7 +97,7 @@ const inboxBulkSlides: DetailSlide[] = [
     src: `${base}/shots/inbox-bulk-file.png`,
     alt: 'The whole inbox selected, ready to file in one action.',
     description:
-      'Then make one call for the lot — ① file the whole batch (to Next, the backlog, or as projects), or ② clear them out for good.',
+      'Then make one call for the lot — ① send the whole batch through Process in one go, or ② clear them out for good.',
   },
 ];
 
@@ -203,6 +203,7 @@ const iconPaths: Record<string, string> = {
       <Wordmark compact />
       <nav class="flex items-center gap-6 text-sm">
         <a href="#features" class="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline">Features</a>
+        <a href="#share" class="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline">Share</a>
         <a href="#ai" class="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline">AI</a>
         <a href="#press" class="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline">Review</a>
         <a href="#desktop" class="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline">Desktop</a>
@@ -368,6 +369,69 @@ const iconPaths: Record<string, string> = {
       subtitle="One action at a time, full screen — nothing else in the way."
       slides={focusDetailSlides}
     />
+
+    <!-- Sharing — secret links. No screenshots here: the Share button is hidden in the demo and
+         guest pages need a real published share, so like the AI section this uses a hand-built
+         mock (a guest page as a phone-ish card) instead of `npm run shots` captures. -->
+    <Section id="share" class="bg-card/30">
+      <div class="mx-auto grid max-w-4xl items-center gap-10 rounded-2xl border border-border bg-card p-7 md:grid-cols-2 sm:p-10">
+        <div>
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-brand">New · Sharing</p>
+          <h2 class="text-3xl font-bold tracking-tight text-card-foreground">Get others in on the plan</h2>
+          <p class="mt-4 text-muted-foreground">
+            Publish any project as a friendly web page and pass along its secret link. Anyone
+            can open it in a browser — no account, nothing to install.
+          </p>
+          <ul class="mt-6 space-y-3">
+            {[
+              'You choose what travels — dates, notes, progress. The page is a snapshot; it changes only when you republish.',
+              'Guests do more than read: tick off counts you hand over, answer a yes-or-no, or send a suggestion — it lands in your inbox.',
+              'Done sharing? Unpublish, or swap in a fresh link, and the old one stops working on the spot.',
+            ].map((item) => (
+              <li class="flex gap-3 text-muted-foreground">
+                <svg class="mt-1 h-5 w-5 shrink-0 text-brand" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7" /></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <!-- Mock guest page: what a secret link opens for someone without the app. -->
+        <div class="mx-auto w-full max-w-sm rounded-xl border border-border bg-background p-5 text-sm">
+          <p class="text-xs font-medium uppercase tracking-wide text-muted-foreground">Aug 14 – 16</p>
+          <h3 class="mt-1 text-lg font-semibold text-foreground">Cabin weekend 🏔️</h3>
+          <div class="mt-4 flex items-baseline justify-between">
+            <p class="font-medium text-foreground">Food &amp; drink</p>
+            <p class="text-xs text-muted-foreground">4 inside</p>
+          </div>
+          <ul class="mt-2 space-y-2.5 border-t border-border pt-3">
+            <li class="flex items-center gap-2.5 text-muted-foreground">
+              <svg class="h-4 w-4 shrink-0 text-brand" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7" /></svg>
+              <span class="line-through">Book the cabin</span>
+            </li>
+            <li class="flex items-center justify-between gap-3">
+              <span class="text-foreground">Firewood bags</span>
+              <span class="inline-flex items-center gap-2 rounded-full border border-border px-2.5 py-0.5 text-xs">
+                <span class="text-muted-foreground">−</span>
+                <span class="font-medium text-foreground">2 of 3</span>
+                <span class="font-semibold text-brand">+</span>
+              </span>
+            </li>
+            <li class="flex items-center justify-between gap-3">
+              <span class="text-foreground">Coming up on Friday?</span>
+              <span class="inline-flex gap-1 text-xs">
+                <span class="rounded-full border border-brand/50 bg-brand/15 px-2.5 py-0.5 font-medium text-brand">yes</span>
+                <span class="rounded-full border border-border px-2.5 py-0.5 text-muted-foreground">no</span>
+              </span>
+            </li>
+          </ul>
+          <div class="mt-5 rounded-lg border border-border p-3">
+            <p class="text-muted-foreground">Have an idea for this plan?</p>
+            <p class="mt-2.5 inline-flex rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground">Suggest something</p>
+          </div>
+          <p class="mt-4 text-center text-xs text-muted-foreground">Shared from <span class="font-semibold text-foreground">NAM</span></p>
+        </div>
+      </div>
+    </Section>
 
     <!-- AI-native -->
     <Section id="ai">

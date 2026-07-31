@@ -7,7 +7,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Sharing section ("secret links").** A new **Share** section (with header nav link) tells the
+  story of NamWeb 2.0's headline feature: publish a project as a guest-friendly web page behind a
+  secret link — guests need no account; they can tick delegated counters, answer delegated yes/no
+  questions, and send suggestions that land back in the owner's inbox; the page is a snapshot the
+  owner republishes, and unpublish/rotate kills a link instantly. Since the Share button is hidden
+  in the demo and guest pages need a real published share, `npm run shots` can't capture it — the
+  section uses a hand-built mock guest page, the same pattern as the AI section's mock window.
+  Messaging guide in `CLAUDE.md` updated with the sharing terminology (and the "single-player"
+  claim nuanced to single-player *accounts*). Closes #48.
+
 ### Changed
+
+- **Screenshots refreshed for NamWeb 2.7.** All 14 shots in `public/shots/` regenerated against
+  the live demo (logo in the toolbar, Calendar, Loose ends / Templates / Shared in the sidebar,
+  current-view labels, status include-boxes, `#`-namespaced system tags). The inbox bulk-file
+  annotation follows the 2.4 bulk bar — filing folded into one **Process…** button (ringed ①)
+  beside **Delete** (②) — and the slide copy now matches.
 
 - **Screenshots refreshed for the NamWeb 0.7 shell.** The app moved Capture / Next / Contexts /
   Focus / Projects / Project explorer into a toolbar command bar and slimmed the sidebar down to

@@ -47,8 +47,19 @@ is needed; reach for what's here first:**
 - Tagline: **"Capture loose ends. Find the next action."**
 - Positioning: use it anywhere · stay focused · work with AI.
 - **NamWeb is the default, standalone product** — runs in any browser, with **real accounts**
-  (sign up / verify / export), single-player by design. The **demo** is the no-account on-ramp;
-  don't claim the whole product is accountless ("no account" applies to the demo, not NamWeb).
+  (sign up / verify / export), single-player accounts by design. The **demo** is the no-account
+  on-ramp; don't claim the whole product is accountless ("no account" applies to the demo and to
+  guest pages, not NamWeb).
+- **Sharing (secret links):** a signed-in user can **publish a project as a guest-friendly web
+  page** behind a **secret link** — recipients are **guests**, never accounts. Use the app's terms:
+  "share as a web page", "secret link", "guests"; don't say "public page" (pages are unlisted,
+  noindex). The page is a **snapshot** the owner republishes — never imply live sync. Owners choose
+  what travels (dates / notes / progress, `#shared-hide`). Guests can tick **delegated counters**,
+  answer **delegated yes/no questions**, and **send suggestions** (they land in the owner's inbox);
+  guests never edit the project. Unpublish / link rotation kills the old link immediately. The
+  Share button is **hidden in the demo** and guest pages need a real published share, so
+  `npm run shots` can't capture this feature — the page uses a hand-built mock guest page instead
+  (same pattern as the AI section's mock window).
 - **NamDesktop is the power / local-first niche** (own your data, a single file or Git sync, no
   cloud) — not the default.
 - **AI:** you connect **Claude or ChatGPT to Nam over a remote MCP server** — Nam doesn't embed an

@@ -195,8 +195,10 @@ for (const t of ['Email Sara about the long weekend', 'Look into an Italian phra
 await shotWith('inbox-bulk-select', [{ union: page.getByRole('checkbox'), color: 'green' }]);
 await page.getByRole('button', { name: 'Select all' }).click();
 await page.waitForTimeout(400);
+// Since 2.4 the bulk bar files through one "Process…" button (the old → Next / → Backlog /
+// Make projects buttons folded into the Process wizard). Match either ellipsis spelling.
 await shotWith('inbox-bulk-file', [
-  { union: page.getByRole('button', { name: /(→ Next|→ Backlog|Make projects)/ }), color: 'green', n: 1 },
+  { sel: page.getByRole('button', { name: /^Process(…|\.\.\.)$/ }), color: 'green', n: 1 },
   { sel: page.getByRole('button', { name: /^Delete/ }), color: 'red', n: 2 },
 ]);
 
